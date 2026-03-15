@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuteStickers - Adorable Aesthetic Stickers</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff9a9e;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px #ff9a9e); }
+            to { filter: drop-shadow(0 0 30px #fecfef); }
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 154, 158, 0.6);
+        }
+
+        /* Stickers Grid */
+        .stickers-section {
+            padding: 100px 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stickers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .sticker-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sticker-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .sticker-card:hover::before {
+            left: 100%;
+        }
+
+        .sticker-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .sticker-emoji {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .sticker-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .sticker-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Floating Elements */
+        .floating {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .float2 { top: 60%; right: 10%; animation-delay: 2s; }
+        .float3 { bottom: 20%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Shop Section */
+        .shop-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 30px;
+            margin: 4rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff9a9e;
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.05);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .stickers-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 10px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Decorations -->
+    <div class="floating float1">🌸</div>
+    <div class="floating float2">✨</div>
+    <div class="floating float3">💖</div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">CuteStickers</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#stickers">Stickers</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>🌟 Cute & Aesthetic Stickers 🌟</h1>
+            <p>Discover the most adorable stickers to make your world more colorful and kawaii! Perfect for laptops, phones, water bottles, and more!</p>
+            <a href="#shop" class="cta-button">Shop Now 💕</a>
+        </div>
+    </section>
+
+    <!-- Stickers Section -->
+    <section id="stickers" class="stickers-section">
+        <h2 class="section-title">Our Sticker Collections ✨</h2>
+        <div class="stickers-grid">
+            <div class="sticker-card">
+                <span class="sticker-emoji">🐾</span>
+                <h3>Paw Patrol Collection</h3>
+                <p>Super cute animal paws in pastel colors. Perfect for pet lovers!</p>
+            </div>
+            <div class="sticker-card">
+                <span class="sticker-emoji">🌸</span>
+                <h3>Floral Dreams</h3>
+                <p>Delicate flowers and botanical designs for a soft aesthetic.</p>
+            </div>
+            <div class="sticker-card">
+                <span class="sticker-emoji">🍓</span>
+                <h3>Fruit Paradise</h3>
+                <p>Yummy fruits with blush pink and mint green vibes!</p>
+            </div>
+            <div class="sticker-card">
+                <span class="sticker-emoji">⭐</span>
+                <h3>Starry Night</h3>
+                <p>Magical stars, moons, and cosmic patterns.</p>
+            </div>
+            <div class="sticker-card">
+                <span class="sticker-emoji">🎀</span>
+                <h3>Kawaii Bows</h3>
+                <p>Adorable bows in every color imaginable!</p>
+            </div>
+            <div class="sticker-card">
+                <span class="sticker-emoji">🧸</span>
+                <h3>Teddy Bears</h3>
+                <p>Huggable teddy bears for maximum cuteness!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop-section">
+        <h2 class="section-title">Shop Our Bestsellers 💖</h2>
+        <div class="shop-grid">
+            <div class="product-card">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🌸</div>
+                <h3>Floral Sticker Pack (10pc)</h3>
+                <div class="product-price">$12.99</div>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🐾</div>
+                <h3>Paw Pack (8pc)</h3>
+                <div class="product-price">$9.99</div>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">⭐</div>
+                <h3>Starry Pack (12pc)</h3>
+                <div class="product-price">$14.99</div>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>Ready to make everything cuter? 💕</h3>
+        <p>Follow us for new releases and sticker inspiration!</p>
+        <div class="social-links">
+            <a href="#">📸</a>
+            <a href="#">💖</a>
+            <a href="#">✨</a>
+            <a href="#">🌸</a>
+        </div>
+        <p>&copy; 2024 CuteStickers. Made with love 💖</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.textContent = 'Added! ✨';
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                }, 1500);
+            });
+        });
+
+        // Parallax effect for floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.floating');
+            parallax.forEach((el, i) => {
+                const speed = i * 0.5 + 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
